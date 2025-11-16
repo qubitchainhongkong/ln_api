@@ -1,0 +1,53 @@
+[tool.poetry]
+name = "ln-quantum-router"
+version = "0.1.0"
+description = "Lightning Network Routing Optimization with Annealing Machines (QUBO/Ising)"
+authors = ["Your Name <you@example.com>"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "ln_quantum_router", from = "src" }]
+homepage = "https://github.com/your-org/ln-quantum-router"
+repository = "https://github.com/your-org/ln-quantum-router"
+keywords = ["lightning-network", "qubo", "ising", "annealing", "optimization", "routing"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+networkx = "^3.2.1"
+pydantic = "^2.7.4"
+typer = {version = "^0.12.3", extras = ["all"]}
+numpy = "^1.26.4"
+requests = "^2.32.3"
+dataclasses-json = "^0.6.7"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.1"
+pytest-cov = "^5.0.0"
+ruff = "^0.6.3"
+black = "^24.8.0"
+ipykernel = "^6.29.5"
+jupyter = "^1.1.0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "B", "UP", "ANN"]
+extend-ignore = ["ANN101", "ANN102"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-q"
+testpaths = ["tests"]
+markers = [
+  "integration_amplify: requires Amplify credentials",
+  "integration_sqbm: requires SQBM credentials",
+  "integration_fujitsu: requires Fujitsu DA credentials"
+]
+
+[tool.poetry.scripts]
+ln-qr = "ln_quantum_router.cli:app"
+
+
